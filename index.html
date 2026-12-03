@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Звёздный - переезд и хранение вещей в Серпухове</title>
+<meta name="description" content="Переезд и бережное хранение вещей в Серпухове: грузчики, машина и охраняемый склад в одни руки. Рейтинг 4,9 на Яндекс.Картах.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --bg-soft: #F2EFE9;
+    --ink: #22262B;
+    --muted: #5C6470;
+    --line: #E7E4DE;
+    --accent: #E8632A;
+    --accent-dark: #C94F1D;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Golos Text', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .btn, .price { font-family: 'Manrope', sans-serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--white);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: url('assets/hero.webp') center/cover no-repeat;
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,22,26,0.55) 0%, rgba(20,22,26,0.42) 45%, rgba(20,22,26,0.62) 100%);
+    z-index: 1;
+  }
+  .hero-top {
+    position: absolute; top: 0; left: 0; right: 0;
+    z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 22px; padding-bottom: 22px;
+  }
+  .logo { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.2px; }
+  .logo span { color: var(--accent); }
+  .hero-phone { color: var(--white); text-decoration: none; font-weight: 500; font-size: 16px; }
+  .hero-phone:hover { color: var(--accent); }
+  .hero-inner { position: relative; z-index: 2; padding-top: 120px; padding-bottom: 72px; }
+  .hero h1 {
+    font-size: clamp(32px, 4.6vw, 56px);
+    font-weight: 800;
+    line-height: 1.12;
+    max-width: 640px;
+    letter-spacing: -0.5px;
+  }
+  .hero .sub {
+    margin-top: 20px;
+    font-size: clamp(16px, 1.6vw, 19px);
+    max-width: 520px;
+    color: rgba(255,255,255,0.92);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 16px 30px;
+    border-radius: 14px;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .hero .btn { margin-top: 32px; }
+  .hero-facts {
+    margin-top: 44px;
+    display: flex; flex-wrap: wrap; gap: 12px 28px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+  }
+  .hero-facts b { color: var(--white); font-weight: 700; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .kicker {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+    max-width: 640px;
+  }
+  .lead { margin-top: 14px; color: var(--muted); font-size: 17px; max-width: 560px; }
+
+  /* Services */
+  .services { background: var(--bg-soft); }
+  .service {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 30px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    margin-top: 18px;
+  }
+  .service:first-of-type { margin-top: 36px; }
+  .service h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .service p { color: var(--muted); font-size: 15px; max-width: 480px; }
+  .price { text-align: right; flex: none; }
+  .price b { display: block; font-size: 24px; font-weight: 800; }
+  .price small { color: var(--muted); font-size: 13px; }
+  .price-note { margin-top: 22px; color: var(--muted); font-size: 14px; }
+
+  /* Reviews */
+  .review {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 30px;
+    margin-top: 18px;
+  }
+  .review:first-of-type { margin-top: 36px; }
+  .stars { color: var(--accent); letter-spacing: 3px; font-size: 15px; margin-bottom: 10px; }
+  .review p { font-size: 16px; }
+  .review .who { margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .reviews-note { margin-top: 22px; color: var(--muted); font-size: 14px; }
+  .reviews-note b { color: var(--ink); }
+
+  /* Photos */
+  .photos { background: var(--bg-soft); }
+  .photos-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .photos-grid img {
+    width: 100%; height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+  }
+
+  /* Contacts */
+  .contacts-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .c-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .c-row .c-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1.6px; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .c-row a { color: var(--ink); text-decoration: none; font-size: 19px; font-weight: 500; }
+  .c-row a:hover { color: var(--accent-dark); }
+  .c-row .c-text { font-size: 19px; }
+  .contacts img {
+    width: 100%; height: 100%; min-height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+  }
+  .contacts .btn { margin-top: 26px; }
+
+  footer {
+    background: var(--ink);
+    color: var(--muted);
+    padding: 36px 0;
+    font-size: 14px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer b { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+  @media (max-width: 760px) {
+    section { padding: 52px 0; }
+    .hero { min-height: 100svh; }
+    .hero-inner { padding-top: 100px; padding-bottom: 56px; }
+    .service { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .price { text-align: left; }
+    .photos-grid { grid-template-columns: 1fr; }
+    .photos-grid img:first-child { height: 260px; }
+    .photos-grid img { height: 220px; }
+    .contacts-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-top { padding-top: 16px; padding-bottom: 16px; }
+    .hero-phone { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top wrap">
+    <div class="logo">Звёздный<span>.</span></div>
+    <a class="hero-phone" href="tel:+79037468040">+7 (903) 746-80-40</a>
+  </div>
+  <div class="hero-inner wrap">
+    <h1>Переезд и хранение вещей в Серпухове - в одни руки</h1>
+    <p class="sub">Грузчики, машина и охраняемый склад. Заберём, привезём и сохраним - вам не придётся собирать трёх подрядчиков.</p>
+    <a class="btn" href="https://wa.me/79037468040" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.83 1.23c5.46 0 9.9-4.45 9.9-9.91C21.93 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.68 3.86zm4.52-6.16c-.25-.13-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+      Написать в WhatsApp
+    </a>
+    <div class="hero-facts">
+      <div><b>4,9</b> рейтинг на Яндекс.Картах</div>
+      <div><b>44 отзыва</b> от клиентов</div>
+      <div>Серпухов, <b>Звёздная ул., 6А</b></div>
+    </div>
+  </div>
+</header>
+
+<section class="services">
+  <div class="wrap">
+    <div class="kicker">Услуги и цены</div>
+    <h2>Один звонок закрывает всё</h2>
+    <p class="lead">Не нужно отдельно искать машину, отдельно грузчиков, отдельно склад.</p>
+
+    <div class="service">
+      <div>
+        <h3>Переезд и перевозки</h3>
+        <p>Заберём вещи сами: погрузим, привезём, занесём. Работаем по Серпухову и на межгород.</p>
+      </div>
+      <div class="price"><b>1500 ₽</b><small>за час работы</small></div>
+    </div>
+
+    <div class="service">
+      <div>
+        <h3>Бережное хранение</h3>
+        <p>Вещи лежат в сухом охраняемом складе в боксах. Заказ онлайн, бронирование бесплатно.</p>
+      </div>
+      <div class="price"><b>5000 ₽</b><small>за 1 кв. м в месяц</small></div>
+    </div>
+
+    <div class="service">
+      <div>
+        <h3>Контейнер 10 футов</h3>
+        <p>Отдельный контейнер под крупные вещи и оборудование - удобно на долгий срок.</p>
+      </div>
+      <div class="price"><b>10000 ₽</b><small>за 30 дней</small></div>
+    </div>
+
+    <p class="price-note">Цены - с карточки компании на Яндекс.Картах. Актуальность уточняйте при звонке или в переписке.</p>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="kicker">Доказательство</div>
+    <h2>Что говорят клиенты</h2>
+
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>«Если задумали на время ремонта квартиры или дачи вывезти всю мебель и вещи - обращайтесь сюда! Полный сервис: грузчики, машина, хранение. Очень внимательное и доброжелательное отношение к клиенту!»</p>
+      <div class="who">Андрей М., 17 мая</div>
+    </div>
+
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>«Выражаю огромную благодарность Павлу Владимировичу и Евгению. Ребята помогли с перевозкой вещей из Балашихи и последующим хранением. Приехали, аккуратно загрузили и сами все отвезли на склад в Серпухов, аккуратно сложили вещи и отправили фотографии (для нашего спокойствия).»</p>
+      <div class="who">Ирина Палухина, 3 марта 2024</div>
+    </div>
+
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>«Серьезная организация! Всё четко, хорошо организованная работа. Вещи хранятся в боксах. Ценник приемлемый. Есть услуги грузоперевозок, грузчики. Всегда на связи. Очень удобно! Рекомендую.»</p>
+      <div class="who">О А, 5 мая</div>
+    </div>
+
+    <p class="reviews-note">Отзывы дословно с карточки на Яндекс.Картах: рейтинг <b>4,9</b>, <b>44 отзыва</b>.</p>
+  </div>
+</section>
+
+<section class="photos">
+  <div class="wrap">
+    <div class="kicker">Наш склад</div>
+    <h2>Как всё выглядит вживую</h2>
+    <div class="photos-grid">
+      <img src="assets/stellazhi.webp" alt="Стеллажи для хранения вещей на складе">
+      <img src="assets/fasad.webp" alt="Фасад здания склада, Звёздная улица, 6А">
+    </div>
+  </div>
+</section>
+
+<section class="contacts">
+  <div class="wrap">
+    <div class="kicker">Действие</div>
+    <h2>Напишите нам - ответим, что с чем делать</h2>
+    <p class="lead">Пришлите пару фото вещей в WhatsApp - подскажем, какая площадь нужна и сколько это будет стоить.</p>
+
+    <div class="contacts-grid">
+      <div>
+        <div class="c-row">
+          <div class="c-label">Написать</div>
+          <a href="https://wa.me/79037468040" target="_blank" rel="noopener">WhatsApp: +7 (903) 746-80-40</a>
+        </div>
+        <div class="c-row">
+          <div class="c-label">Позвонить</div>
+          <a href="tel:+79037468040">+7 (903) 746-80-40</a>
+        </div>
+        <div class="c-row">
+          <div class="c-label">Адрес</div>
+          <div class="c-text">Серпухов, Звёздная ул., 6А</div>
+        </div>
+        <div class="c-row">
+          <div class="c-label">График</div>
+          <div class="c-text">Ежедневно, точные часы уточняйте по телефону</div>
+        </div>
+        <a class="btn" href="https://wa.me/79037468040" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+      <img src="assets/fasad.webp" alt="Вход на склад Звёздный, Серпухов">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Звёздный</b> - переезды и хранение вещей в Серпухове</div>
+    <div>Данные и отзывы - с карточки компании на Яндекс.Картах</div>
+  </div>
+</footer>
+
+</body>
+</html>
